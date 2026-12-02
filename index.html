@@ -5,27 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Comforter Gospel Assembly — Behold The Lamb of God · Ikorodu, Lagos</title>
 <meta name="description" content="Welcome home to Comforter Gospel Assembly, 23 Adekunle Bombata Street, Ikorodu, Lagos. Sunday Celebration 9AM · Monday Network Prayers 11PM · Tuesday Bible Study 6PM · Wednesday prayer 8AM · Power Night, last Friday monthly.">
-<!-- FAVICON — the church's exact logo image, verbatim URL -->
-<link rel="icon" type="image/png" referrerpolicy="no-referrer" href="https://z-cdn-media.chatglm.cn/files/da19b409-fd32-487a-aa39-431949c1ed75.png?auth_key=1896210476-ae2ceff4f71948d291b4f8c8ce0c5f4a-0-0a4a7c600e311a6d81edc9c194ca2e39">
+<!-- FAVICON — the church's exact logo, loaded locally -->
+<link rel="icon" type="image/png" href="channels4_profile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
-  /* Logo image fallback chain:
-     1) the church's exact logo image (URL below, verbatim)
-     2) a local copy — save the same image as "cga-logo.png" next to this file
-     3) the drawn enamel badge underneath (shown automatically when both images are unavailable) */
-  window.__LOGO_URL = "https://z-cdn-media.chatglm.cn/files/da19b409-fd32-487a-aa39-431949c1ed75.png?auth_key=1896210476-ae2ceff4f71948d291b4f8c8ce0c5f4a-0-0a4a7c600e311a6d81edc9c194ca2e39";
+  /* Logo image: the church's exact logo, loaded locally — no external dependency.
+     Keep "channels4_profile.png" next to this page (or in the repo root).
+     If the file is missing, the drawn enamel badge underneath shows automatically. */
+  window.__LOGO_URL = "./channels4_profile.png";
   window.__logoFallback = function(img){
-    var list = [];
-    try { list = JSON.parse(img.getAttribute('data-fallbacks') || '[]'); } catch (e) { list = []; }
-    if (list.length) {
-      img.setAttribute('data-fallbacks', JSON.stringify(list));
-      img.src = list.shift();
-    } else {
-      img.remove(); /* reveals the drawn badge layered underneath */
-    }
+    img.remove(); /* reveals the drawn badge layered underneath */
   };
 </script>
 <style>
@@ -106,12 +98,14 @@
   .reveal{opacity:0; transform:translateY(24px); transition:opacity .75s ease var(--d,0s), transform .75s ease var(--d,0s)}
   .reveal.in{opacity:1; transform:none}
 
-  /* ============ logo slots — EXACT church logo photo, drawn badge as last-resort fallback ============ */
+  /* ============ logo slots — local channels4_profile.png, drawn badge as fallback ============ */
   .mark-wrap{position:relative; display:block; flex:none; transition:transform .25s ease}
   .mark{position:absolute; inset:0; width:100%; height:100%; display:block}
   .mark-photo{
     z-index:1; object-fit:contain; image-rendering:auto;
-    mix-blend-mode:screen; /* the logo photo's black background vanishes on every section — delete this line to keep the pure, unblended pixels */
+    /* If your logo file has a BLACK background, add: mix-blend-mode:screen;
+       (it melts the black away). For a white or transparent background file,
+       leave it off. Tell me which case you have and I'll set it up. */
   }
   .brand .mark-wrap{width:46px; height:46px; filter:drop-shadow(0 5px 10px rgba(13,27,73,.28))}
   /* the logo is a link — give it a gentle lift so it feels clickable */
@@ -200,7 +194,7 @@
   /* the hero badge is a link back to the top */
   .badge-orbit{
     position:absolute; left:-4px; bottom:-14px; width:150px; height:150px; z-index:3;
-    display:block; border-radius:50%;
+    display:block;
     filter:drop-shadow(0 20px 34px rgba(0,0,0,.5));
     animation:spin 90s linear infinite;
     transition:filter .25s ease;
@@ -493,7 +487,7 @@
 </head>
 <body id="top">
 
-<!-- ======== drawn enamel badge — ONLY a last-resort fallback; the exact logo photo loads above it ======== -->
+<!-- ======== drawn enamel badge — ONLY a last-resort fallback; channels4_profile.png loads above it ======== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <symbol id="cgaBadge" viewBox="0 0 512 512">
     <defs>
@@ -641,13 +635,12 @@
 <!-- ======== header ======== -->
 <header class="site-header" id="siteHeader">
   <div class="container nav-row">
-    <!-- LOGO LINK #1 — header: href="#top" scrolls home. The img src below is the church's EXACT logo pixels, verbatim URL. -->
+    <!-- LOGO LINK #1 — header: href="#top" scrolls home. The img loads channels4_profile.png locally. -->
     <a class="brand" href="#top" title="Comforter Gospel Assembly — back to home" aria-label="Comforter Gospel Assembly — back to home">
       <span class="mark-wrap">
         <svg class="mark" aria-hidden="true"><use href="#cgaBadge" xlink:href="#cgaBadge"/></svg>
-        <img class="mark mark-photo" referrerpolicy="no-referrer"
-             src="https://z-cdn-media.chatglm.cn/files/da19b409-fd32-487a-aa39-431949c1ed75.png?auth_key=1896210476-ae2ceff4f71948d291b4f8c8ce0c5f4a-0-0a4a7c600e311a6d81edc9c194ca2e39"
-             data-fallbacks='["cga-logo.png"]'
+        <img class="mark mark-photo"
+             src="./channels4_profile.png"
              onerror="__logoFallback(this)"
              alt="">
       </span>
@@ -722,13 +715,12 @@
           <span class="chip-ic"><i data-lucide="sun"></i></span>
           <div><strong>Sunday Celebration</strong><span>Every Sunday · 9:00 AM</span></div>
         </div>
-        <!-- LOGO LINK #2 — rotating hero badge with the exact logo pixels. -->
+        <!-- LOGO LINK #2 — rotating hero badge, channels4_profile.png. -->
         <a class="badge-orbit" href="#top" title="Comforter Gospel Assembly — Behold the Lamb of God" aria-label="Comforter Gospel Assembly badge — back to top">
           <span class="mark-wrap" style="width:100%;height:100%">
             <svg class="mark" aria-hidden="true"><use href="#cgaBadge" xlink:href="#cgaBadge"/></svg>
-            <img class="mark mark-photo" referrerpolicy="no-referrer"
-                 src="https://z-cdn-media.chatglm.cn/files/da19b409-fd32-487a-aa39-431949c1ed75.png?auth_key=1896210476-ae2ceff4f71948d291b4f8c8ce0c5f4a-0-0a4a7c600e311a6d81edc9c194ca2e39"
-                 data-fallbacks='["cga-logo.png"]'
+            <img class="mark mark-photo"
+                 src="./channels4_profile.png"
                  onerror="__logoFallback(this)"
                  alt="">
           </span>
@@ -1073,13 +1065,12 @@
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <!-- LOGO LINK #3 — footer: scrolls back to the top, exact logo pixels. -->
+        <!-- LOGO LINK #3 — footer: scrolls back to the top, channels4_profile.png. -->
         <a class="brand" href="#top" title="Back to top" aria-label="Comforter Gospel Assembly — back to top">
           <span class="mark-wrap">
             <svg class="mark" aria-hidden="true"><use href="#cgaBadge" xlink:href="#cgaBadge"/></svg>
-            <img class="mark mark-photo" referrerpolicy="no-referrer"
-                 src="https://z-cdn-media.chatglm.cn/files/da19b409-fd32-487a-aa39-431949c1ed75.png?auth_key=1896210476-ae2ceff4f71948d291b4f8c8ce0c5f4a-0-0a4a7c600e311a6d81edc9c194ca2e39"
-                 data-fallbacks='["cga-logo.png"]'
+            <img class="mark mark-photo"
+                 src="./channels4_profile.png"
                  onerror="__logoFallback(this)"
                  alt="">
           </span>
@@ -1160,17 +1151,13 @@
     toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
   }
 
-  /* ---------- logo health check: confirm the exact-pixel image actually renders ---------- */
+  /* ---------- logo health check: confirm channels4_profile.png is present ---------- */
   window.addEventListener('load', function(){
-    var remote = new Image();
-    remote.onerror = function(){
-      var local = new Image();
-      local.onerror = function(){
-        toast('Logo photo couldn’t load — save it as “cga-logo.png” next to this page.');
-      };
-      local.src = 'cga-logo.png';
+    var probe = new Image();
+    probe.onerror = function(){
+      toast('Logo couldn’t load — place “channels4_profile.png” next to this page (or repo root).');
     };
-    remote.src = window.__LOGO_URL;
+    probe.src = window.__LOGO_URL;
   });
 
   /* ---------- copy to clipboard ---------- */

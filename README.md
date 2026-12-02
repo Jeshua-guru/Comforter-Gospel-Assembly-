@@ -6,8 +6,12 @@ Single-file, mobile-first landing page for Comforter Gospel Assembly,
 23 Adekunle Bombata Street, Ikorodu, Lagos, Nigeria.
 
 <p align="center">
-  <img src="https://z-cdn-media.chatglm.cn/files/da19b409-fd32-487a-aa39-431949c1ed75.png?auth_key=1896210476-ae2ceff4f71948d291b4f8c8ce0c5f4a-0-0a4a7c600e311a6d81edc9c194ca2e39" alt="Comforter Gospel Assembly badge" width="180">
+  <img src="channels4_profile.png" alt="Comforter Gospel Assembly badge" width="180">
 </p>
+
+> The badge above appears once `channels4_profile.png` is uploaded to this folder
+> (Add file → Upload files). The page uses the same file for the header, hero badge,
+> footer and browser-tab favicon.
 
 ## Features
 
@@ -17,7 +21,7 @@ Single-file, mobile-first landing page for Comforter Gospel Assembly,
 - **Program spotlights** — Wednesday encounter and Power Night (day & night panels) with live next-date chips.
 - **Location & contact** — embedded map, exact Google Maps pin link, copy-address button, WhatsApp / phone / email.
 - **Socials** — Facebook, TikTok, YouTube.
-- **Logo** — the exact church logo image loads in the header, hero badge, footer and favicon, with a self-healing fallback chain (CDN link → local `cga-logo.png` → drawn badge).
+- **Logo** — the header, hero badge, footer and favicon all load `channels4_profile.png` locally, with a drawn enamel badge as an automatic fallback.
 
 ## Service Schedule
 
@@ -33,16 +37,16 @@ Single-file, mobile-first landing page for Comforter Gospel Assembly,
 
 Everything lives in a single `index.html` — no build step.
 
-- **Locally:** open `index.html` in any browser.
+- **Locally:** open `index.html` in any browser (keep `channels4_profile.png` in the same folder).
 - **Publish with GitHub Pages:** Settings → Pages → Source: "Deploy from a branch" → Branch: `main` / `(root)` → Save.
   The site will go live at `https://jeshua-guru.github.io/Comforter-Gospel-Assembly-/`.
 
 ## Logo / icon
 
-The page favicon and every logo slot use the church's exact logo image, referenced by URL.
-For a fully self-contained site, save that image as `cga-logo.png` in this folder — the
-built-in fallback chain picks it up automatically. To make the browser-tab icon permanent,
-update the `<link rel="icon">` line in `index.html` to point to `cga-logo.png`.
+The header, hero badge, footer and favicon all load `channels4_profile.png` from this
+folder. Upload the file here (Add file → Upload files) and everything — including the
+browser-tab icon — works with zero external dependencies. If the file is ever missing,
+the page falls back to a drawn badge automatically.
 
 ## Contact
 
